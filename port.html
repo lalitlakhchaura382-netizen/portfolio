@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lalit Lakhchaura — Portfolio</title>
+  <meta name="description" content="Portfolio of Lalit Lakhchaura — Content writer & copywriter" />
+  <style>
+    :root{
+      --bg-1:#071025; --bg-2:#081328; --card:#0b1220; --muted:#9aa5b1; --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.04); --maxw:1100px; --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(180deg,var(--bg-1),var(--bg-2));color:#e6eef6;line-height:1.6;overflow-x:hidden}
+
+    /* animated background gradient */
+    .bg-animated{position:fixed;inset:0;z-index:-2;overflow:hidden}
+    .bg-gradient{position:absolute;inset:-20% -40%;background:linear-gradient(120deg,#07203a 0%, #0b2442 25%, #081328 50%, #0a2540 75%);filter:blur(60px);opacity:0.6;animation:shift 14s linear infinite}
+    @keyframes shift{0%{transform:translateX(-10%) rotate(0deg)}50%{transform:translateX(10%) rotate(6deg)}100%{transform:translateX(-10%) rotate(0deg)}}
+
+    /* subtle particles canvas will sit above gradient */
+    canvas.particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+    .container{max-width:var(--maxw);margin:36px auto;padding:26px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 10px 40px rgba(2,6,23,0.7)}
+
+    header{position:sticky;top:16px;z-index:40;padding:12px 8px;backdrop-filter:blur(6px);border-radius:12px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#2dd4bf);display:flex;align-items:center;justify-content:center;font-weight:800;color:#061021;font-size:18px;box-shadow:0 8px 30px rgba(124,58,237,0.12);animation:float 4s ease-in-out infinite}
+    .navlinks{display:flex;gap:12px}
+    .navlinks a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:700;transition:all .28s cubic-bezier(.2,.9,.2,1)}
+    .navlinks a.active, .navlinks a:hover{color:white;background:var(--glass);transform:translateY(-4px)}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center;padding:34px;min-height:60vh}
+    .intro h1{font-size:38px;margin:0 0 10px 0;letter-spacing:-0.4px}
+    .intro p{color:var(--muted);margin:0 0 20px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#021226;box-shadow:0 10px 30px rgba(124,58,237,0.18)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:18px;transition:transform .45s cubic-bezier(.2,.9,.2,1)}
+    .card:hover{transform:translateY(-6px)}
+    .profile{display:flex;flex-direction:column;gap:10px;align-items:center}
+    .avatar{width:100%;height:300px;border-radius:12px;background:linear-gradient(180deg,#073047,#082635);display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--muted);animation:float 4s ease-in-out infinite}
+
+    /* sections */
+    section{padding:48px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    h2.section-title{margin:0 0 16px 0;font-size:26px}
+    p.lead{color:var(--muted);max-width:760px}
+
+    .about-grid{display:grid;grid-template-columns:1fr 380px;gap:26px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .skill{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:10px;font-weight:700;color:var(--muted);transition:all .25s}
+    .skill:hover{background:var(--accent);color:white;transform:scale(1.04)}
+
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .project{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));box-shadow:0 6px 18px rgba(3,7,18,0.6)}
+    .project h3{margin:0 0 8px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+
+    /* writing samples long style */
+    .samples{display:flex;flex-direction:column;gap:18px;max-width:900px}
+    .sample{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.02));padding:20px;border-radius:12px}
+    .sample h3{margin:0 0 10px;color:#fff}
+    .sample p{color:var(--muted);text-align:justify}
+
+    /* testimonials */
+    .testimonials{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .test{padding:16px;border-radius:12px;background:rgba(255,255,255,0.02)}
+    .test p{color:var(--muted)}
+    .test strong{display:block;color:#fff;margin-bottom:8px}
+
+    /* contact */
+    form.contact{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    form.contact input, form.contact textarea{padding:12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit}
+    form.contact textarea{grid-column:1/ -1;min-height:140px}
+    .contact-footer{display:flex;gap:10px;align-items:center}
+
+    footer{color:var(--muted);text-align:center;padding:18px 0}
+
+    /* animations */
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .reveal{opacity:0;transform:translateY(24px) scale(.98);transition:all .9s cubic-bezier(.2,.9,.2,1)}
+    .reveal.show{opacity:1;transform:translateY(0) scale(1)}
+
+    /* responsive */
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}.about-grid{grid-template-columns:1fr}.navlinks{display:none}.container{margin:12px;padding:18px}}
+    @media (max-width:680px){.testimonials{grid-template-columns:1fr}.navlinks{display:none}}
+  </style>
+</head>
+<body>
+  <div class="bg-animated"><div class="bg-gradient"></div></div>
+  <canvas class="particles"></canvas>
+
+  <div class="container" id="canvasContainer">
+    <header>
+      <nav>
+        <div class="brand">
+          <div class="logo">LL</div>
+          <div>
+            <div style="font-weight:800">Lalit Lakhchaura</div>
+            <div style="font-size:12px;color:var(--muted)">Content Writer • Copywriter • Storyteller</div>
+          </div>
+        </div>
+        <div class="navlinks" id="navlinks">
+          <a href="#home" class="active">Home</a>
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#samples">Writing Samples</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- HERO / HOME -->
+      <section id="home" class="hero">
+        <div class="intro reveal">
+          <h1>Hi — I’m <strong style="color:var(--accent)">Lalit Lakhchaura</strong></h1>
+          <p class="lead">I write clear, persuasive, and SEO-friendly content that helps brands build trust, engage audiences, and convert readers into customers. My focus: storytelling that sells.</p>
+
+          <div class="cta">
+            <button class="btn btn-primary" onclick="scrollToSection('work')">See my work</button>
+            <button class="btn btn-ghost" onclick="scrollToSection('contact')">Get in touch</button>
+          </div>
+
+          <div style="margin-top:18px;color:var(--muted);font-size:13px">Download resume: <a id="resumeLink" href="#" style="color:inherit;text-decoration:underline">Resume (PDF)</a></div>
+        </div>
+
+        <aside class="card profile reveal" style="align-self:start">
+          <div class="avatar">Profile</div>
+          <div style="width:100%;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:700">Freelance Availability</div>
+                <div style="color:var(--muted);font-size:13px">Content strategy, YouTube scripts, email funnels</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-weight:700;">Location</div>
+                <div style="color:var(--muted);font-size:13px">India</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:space-between;align-items:center">
+              <a id="phoneLink" href="tel:9873579994" class="btn btn-ghost" style="text-decoration:none">Call</a>
+              <a id="mailLink" href="mailto:llakhchaura@gmail.com" class="btn btn-ghost" style="text-decoration:none">Email</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="reveal">
+        <h2 class="section-title">About</h2>
+        <div class="about-grid">
+          <div>
+            <p class="lead">I’m a professional content writer with a passion for transforming complex ideas into simple, persuasive, and readable content. Over the years, I’ve worked on projects ranging from long-form blog posts and SEO content to sales-focused landing pages and email campaigns. I believe good writing starts with empathy — understanding the reader’s needs and designing the message to meet them.</p>
+
+            <div style="margin-top:18px">
+              <strong>What I do</strong>
+              <div class="skills" style="margin-top:8px">
+                <div class="skill">YouTube Scripts</div>
+                <div class="skill">SEO Articles</div>
+                <div class="skill">Email Sequences</div>
+                <div class="skill">Landing Pages</div>
+                <div class="skill">Content Strategy</div>
+                <div class="skill">Social Copy</div>
+                <div class="skill">Website Content</div>
+              </div>
+            </div>
+
+            <div style="margin-top:18px">
+              <strong>Approach</strong>
+              <p style="color:var(--muted)">I combine research, user-focused storytelling, and SEO best practices. My process includes audience analysis, headline testing, and iterative drafts focused on clarity and conversion.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3 style="margin-top:0">Quick facts</h3>
+              <p style="color:var(--muted);margin:6px 0">Contact links below are active — click to call or email.</p>
+              <div style="display:flex;gap:10px;flex-direction:column;margin-top:12px">
+                <div><strong>Phone:</strong> <a id="phoneText">9873579994</a></div>
+                <div><strong>Email:</strong> <a id="emailText">llakhchaura@gmail.com</a></div>
+                <div><strong>Rate model:</strong> Project-based / monthly retainer</div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px" class="card">
+              <h3 style="margin-top:0">Tools & stack</h3>
+              <p style="color:var(--muted);margin:6px 0">Google Docs • Ahrefs/SEMrush (optional) • Notion • Grammarly • Basic HTML for on-page edits</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section id="work" class="reveal">
+        <h2 class="section-title">Work — Expertise</h2>
+        <p class="lead">Here’s a description of the types of projects I handle regularly. Since you’re just starting to collect live samples, I’ve prepared detailed sample descriptions below that you can later replace with real case studies.</p>
+
+        <div class="projects" style="margin-top:18px">
+          <article class="project">
+            <h3>YouTube Scriptwriting</h3>
+            <p>Script structure optimized for retention and watch-time: attention-grabbing hook (0–10s), clear value promises, storytelling arc, and a strong CTA. I write scripts for motivational, finance, and educational channels that want high retention and clear messaging.</p>
+          </article>
+
+          <article class="project">
+            <h3>SEO Articles & Blog Posts</h3>
+            <p>Research-driven long-form content that targets intent-driven keywords, answers user questions, and uses on-page SEO best practices to help articles rank higher and bring organic traffic.</p>
+          </article>
+
+          <article class="project">
+            <h3>Email Sequences & Funnels</h3>
+            <p>From lead-nurture sequences to launch campaigns — I craft emails that build curiosity, provide value, and drive clicks while maintaining brand voice across sequences.</p>
+          </article>
+
+          <article class="project">
+            <h3>Landing Pages & Sales Copy</h3>
+            <p>High-converting landing pages that focus on clear value proposition, social proof, and frictionless CTAs to increase conversions and lower bounce rate.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- WRITING SAMPLES (LONG-SCROLL) -->
+      <section id="samples" class="reveal">
+        <h2 class="section-title">Writing Samples (Sample Content)</h2>
+        <p class="lead">Below are long-form sample descriptions and short excerpts for four common writing types. These are fictional samples (created to showcase style, tone, and structure) that you can later replace with real links or case studies.</p>
+
+        <div class="samples" style="margin-top:18px">
+          <article class="sample">
+            <h3>1) Blog: "The Beginner’s Guide to SIPs — Start Small, Grow Big"</h3>
+            <p>This sample blog post breaks down Systematic Investment Plans (SIPs) for first-time investors. It opens with a relatable anecdote about small daily habits leading to big results, then explains SIP basics, compares SIPs vs lump-sum investing, provides a step-by-step on how to start, and ends with a clear CTA and recommended reading. The tone is conversational, approachable, and informative — designed to rank for intent-based queries and to convert readers into newsletter subscribers.</p>
+          </article>
+
+          <article class="sample">
+            <h3>2) YouTube Script: "How Dr. A.P.J. Abdul Kalam Went From Newspaper Seller to President"</h3>
+            <p>Hook (0–8s): "He once sold newspapers on the street — today he's remembered as the People's President." The script then follows a three-act structure: childhood struggle, education & experiments, and the turning point — with short, punchy lines for voiceover, built-in pauses for visuals, and emotional beats that increase engagement. End with a motivating takeaway and a clear CTA to subscribe and watch more.</p>
+          </article>
+
+          <article class="sample">
+            <h3>3) Email Sequence Excerpt: "Product Launch — Day 3 (Value + Social Proof)"</h3>
+            <p>Subject: "Here’s what happy users are saying — and why you’ll love this" — Body: Short story of a customer success moment, three quick bullets highlighting benefits, and a limited-time CTA with urgency. The voice is concise, benefit-focused, and trust-building to push readers further down the funnel.</p>
+          </article>
+
+          <article class="sample">
+            <h3>4) Landing Page Excerpt: "Turn Your Ideas into Stories that Sell"</h3>
+            <p>Hero: a single-line value proposition followed by three social-proof metrics. Midpage: a problem-agitate-solve section with clear bullet points, followed by testimonials (placeholder), and a simple pricing callout. Footer CTA designed for frictionless contact via WhatsApp, call, or email.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS (DUMMY) -->
+      <section id="testimonials" class="reveal">
+        <h2 class="section-title">Testimonials</h2>
+        <p class="lead">Short testimonials to show prospective clients how feedback will appear — replace with real quotes when available.</p>
+        <div class="testimonials" style="margin-top:18px">
+          <div class="test">
+            <strong>Rohit S. — Channel Owner</strong>
+            <p>"Lalit’s scripts helped our channel increase average view duration by 35%. Clear, emotional, and structured — highly recommend."</p>
+          </div>
+          <div class="test">
+            <strong>Meera P. — Founder</strong>
+            <p>"The blog posts Lalit wrote for our finance site ranked quickly and drove consistent traffic. Professional and reliable."</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="reveal">
+        <h2 class="section-title">Contact</h2>
+        <p class="lead">Interested in working together? Fill the form or reach out directly using phone or email. I typically respond within 24–48 hours.</p>
+
+        <form id="contactForm" class="contact" onsubmit="return handleContact(event)">
+          <input id="name" placeholder="Full name" required />
+          <input id="subject" placeholder="Subject" required />
+          <input id="email" type="email" placeholder="Your email" required />
+          <input id="phone" placeholder="Your phone (optional)" />
+          <textarea id="message" placeholder="Message" required></textarea>
+          <div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center">
+            <div style="color:var(--muted);font-size:13px">Or reach me directly: <a id="directPhone" href="tel:9873579994">9873579994</a> • <a id="directMail" href="mailto:llakhchaura@gmail.com">llakhchaura@gmail.com</a></div>
+            <div class="contact-footer">
+              <button type="submit" class="btn btn-primary">Send message</button>
+              <button type="button" class="btn btn-ghost" onclick="openSMS()">Send SMS</button>
+            </div>
+          </div>
+        </form>
+
+      </section>
+
+      <footer>
+        © <span id="year"></span> Lalit Lakhchaura. Built with care and a love for words.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll + nav highlight
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:'smooth'});
+      document.querySelectorAll('.navlinks a').forEach(a=>a.classList.remove('active'));
+      document.querySelector('.navlinks a[href="#'+id+'"]')?.classList.add('active');
+    }
+
+    document.querySelectorAll('.navlinks a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        document.querySelectorAll('.navlinks a').forEach(x=>x.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+      })
+    });
+
+    // Reveal on scroll (cinematic delays)
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach((entry, i)=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          entry.target.style.transitionDelay = (i * 120) + 'ms';
+        }
+      });
+    }, {threshold:0.18});
+    reveals.forEach(el=>revealObserver.observe(el));
+
+    // Contact form: opens mail client with prefilled content
+    function handleContact(e){
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('name').value);
+      const subject = encodeURIComponent(document.getElementById('subject').value);
+      const email = encodeURIComponent(document.getElementById('email').value);
+      const phone = encodeURIComponent(document.getElementById('phone').value);
+      const message = encodeURIComponent(document.getElementById('message').value);
+
+      const recipient = 'llakhchaura@gmail.com';
+      const body = `Name: ${name}%0D%0AFrom: ${email}%0D%0APhone: ${phone}%0D%0A%0D%0A${message}`;
+      const mailto = `mailto:${recipient}?subject=${subject}&body=${body}`;
+      window.location.href = mailto;
+      return false;
+    }
+
+    function openSMS(){
+      const phone = '9873579994';
+      const text = encodeURIComponent('Hi Lalit, I am interested in your writing services.');
+      const smsLink = `sms:${phone}?body=${text}`;
+      window.location.href = smsLink;
+    }
+
+    // Simple particle effect on canvas
+    const canvas = document.querySelector('canvas.particles');
+    const ctx = canvas.getContext('2d');
+    let W=canvas.width = innerWidth; let H=canvas.height = innerHeight;
+    window.addEventListener('resize', ()=>{W=canvas.width=innerWidth;H=canvas.height=innerHeight;initParticles()});
+
+    const particles = [];
+    function initParticles(){
+      particles.length = 0;
+      const count = Math.max(30, Math.floor((W*H)/80000));
+      for(let i=0;i<count;i++){
+        particles.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+0.4,vx:(Math.random()-0.5)*0.15,vy:(Math.random()-0.5)*0.15,alpha:Math.random()*0.6+0.1})
+      }
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      particles.forEach(p=>{
+        p.x += p.vx; p.y += p.vy;
+        if(p.x<0) p.x=W; if(p.x>W) p.x=0; if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle = `rgba(255,255,255,${p.alpha*0.06})`; ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    initParticles(); draw();
+
+    // small floating animation for logo
+    // optional keyboard quick-edit (press E)
+    window.addEventListener('keydown', (e)=>{
+      if(e.key.toLowerCase()==='e'){
+        const newPhone = prompt('Replace phone (include country code if desired)', '9873579994');
+        const newEmail = prompt('Replace email', 'llakhchaura@gmail.com');
+        if(newPhone) document.querySelectorAll('[href^="tel:"]').forEach(a=>a.href = `tel:${newPhone}`);
+        if(newEmail) document.querySelectorAll('[href^="mailto:"]').forEach(a=>a.href = `mailto:${newEmail}`);
+        if(newPhone) document.querySelectorAll('#phoneText, #directPhone').forEach(el=>el.textContent = newPhone);
+        if(newEmail) document.querySelectorAll('#emailText, #directMail').forEach(el=>el.textContent = newEmail);
+      }
+    });
+
+  </script>
+</body>
+</html>
